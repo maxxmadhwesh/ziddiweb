@@ -94,7 +94,7 @@ const ZiddAIChat = {
         </div>
         <h2 style="font-size: 26px; font-weight: 900; color: #FFF; margin-bottom: 8px;">Sign In to Access Zidd AI</h2>
         <p style="font-size: 14px; color: #94A3B8; line-height: 1.6; margin-bottom: 28px;">
-          Zidd AI uses your real-time workout logs, injury history, and target exam benchmarks to give personalized coaching. Please sign in to link your context.
+          ZIDD AI uses your real-time workout logs, injury history, sport plans, and nutrition data to give personalized coaching. Please sign in to link your context.
         </p>
         <button onclick="ZiddiAuth.openModal()" style="
           width: 100%; background: linear-gradient(135deg, #9B5CFF, #7C3AED); border: none; border-radius: 14px;
@@ -153,7 +153,7 @@ const ZiddAIChat = {
                 Welcome back, ${name}! 👋 I'm Zidd AI.
               </div>
               <p style="font-size: 13px; color: #C4B5FD; line-height: 1.5; margin: 0 0 12px 0;">
-                I have full live context of your workout logs, PR progression, joint injury status, and target goals. How can I assist your training today?
+                I have full live context of your workout logs, PR progression, joint injury status, sport plans, and nutrition logs. How can I assist your training today?
               </p>
               
               <!-- Suggested Prompt Chips -->
@@ -166,10 +166,10 @@ const ZiddAIChat = {
                   background: rgba(255,255,255,0.06); border: 1px solid rgba(155,92,255,0.3); border-radius: 12px;
                   color: #E2E8F0; padding: 6px 12px; font-size: 12px; font-weight: 600; cursor: pointer; text-align: left;
                 ">🩺 Safe Exercise Swap</button>
-                <button onclick="ZiddAIChat.sendQuickPrompt('How should I pace my 1.6km run to beat the physical cutoff?')" style="
+                <button onclick="ZiddAIChat.sendQuickPrompt('I ate something off-plan today — adjust my remaining calories and protein for the day')" style="
                   background: rgba(255,255,255,0.06); border: 1px solid rgba(155,92,255,0.3); border-radius: 12px;
                   color: #E2E8F0; padding: 6px 12px; font-size: 12px; font-weight: 600; cursor: pointer; text-align: left;
-                ">🎯 1.6km Run Pacing</button>
+                ">🥗 Adjust My Diet</button>
                 <button onclick="ZiddAIChat.sendQuickPrompt('What should my daily calorie and protein targets be?')" style="
                   background: rgba(255,255,255,0.06); border: 1px solid rgba(155,92,255,0.3); border-radius: 12px;
                   color: #E2E8F0; padding: 6px 12px; font-size: 12px; font-weight: 600; cursor: pointer; text-align: left;

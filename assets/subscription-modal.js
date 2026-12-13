@@ -1,36 +1,21 @@
 /**
  * Ziddi Web Subscription Modal Module
- * Replicates the mobile app SubscriptionModal design for Ziddi Web.
- * Highlights Zidd AI as the primary value proposition with exact pricing tiers.
+ * Single all-access Ziddi Premium subscription unlocking Health, Healing, Diet,
+ * coach-authored & nutritionist-customised plans, and 24/7 ZIDD AI coaching.
  */
 
 const ZiddiSubscriptionModal = {
-  activeTab: "premium", // "premium" | "exams" | "bundle"
   selectedPlan: "premium_monthly",
-  selectedExamPlan: "exams_base",
-  selectedBundlePlan: "bundle_monthly",
   couponResult: null,
 
-  plans: {
-    premium: [
-      { id: "premium_trial", label: "5-Day Trial", price: 49, display: "₹49", billedNote: "5 Days Full Access", badge: "TRIAL" },
-      { id: "premium_monthly", label: "1 Month", price: 349, display: "₹349", billedNote: "Standard monthly plan", badge: null },
-      { id: "premium_6month", label: "6 Months", price: 1799, display: "₹1,799", billedNote: "₹300/mo · Save 14%", badge: "POPULAR" },
-      { id: "premium_annual", label: "1 Year", price: 3499, display: "₹3,499", billedNote: "₹292/mo · Save 16%", badge: "BEST VALUE" },
-    ],
-    exams: [
-      { id: "exams_base", label: "Base Plan", price: 299, display: "₹299 / 2 months", desc: "Access to 1 Target milestone (60 Days)", badge: "STARTUP SPECIAL" },
-      { id: "exams_addon", label: "+ 1 Extra Target", price: 149, display: "₹149 / target", desc: "Add one more target milestone", badge: null },
-    ],
-    bundle: [
-      { id: "bundle_monthly", label: "Monthly", price: 499, display: "₹499 / month", billedNote: "All-in-one monthly", badge: null },
-      { id: "bundle_6month", label: "6 Months", price: 2699, display: "₹2,699", billedNote: "₹450/mo · Save 10%", badge: "POPULAR" },
-      { id: "bundle_annual", label: "Annual", price: 4999, display: "₹4,999", billedNote: "₹417/mo · Save 17%", badge: "BEST VALUE" },
-    ],
-  },
+  plans: [
+    { id: "premium_trial", label: "5-Day Trial", price: 49, display: "₹49", billedNote: "5 Days Full Access", badge: "TRIAL" },
+    { id: "premium_monthly", label: "1 Month", price: 349, display: "₹349", billedNote: "Standard monthly all-access", badge: null },
+    { id: "premium_6month", label: "6 Months", price: 1799, display: "₹1,799", billedNote: "₹300/mo · Save 14%", badge: "POPULAR" },
+    { id: "premium_annual", label: "1 Year", price: 3499, display: "₹3,499", billedNote: "₹292/mo · Save 16%", badge: "BEST VALUE" },
+  ],
 
-  open(defaultTab = "premium") {
-    this.activeTab = defaultTab;
+  open() {
     this.couponResult = null;
     this.render();
     const modal = document.getElementById("ziddiSubscriptionModal");
@@ -48,28 +33,20 @@ const ZiddiSubscriptionModal = {
     }
   },
 
-  switchTab(tabId) {
-    this.activeTab = tabId;
+  switchTab() {
+    // Kept as no-op for backward compatibility; Ziddi now uses a single all-access subscription
     this.couponResult = null;
     this.render();
   },
 
   selectPlan(planId) {
-    if (this.activeTab === "premium") this.selectedPlan = planId;
-    else if (this.activeTab === "exams") this.selectedExamPlan = planId;
-    else if (this.activeTab === "bundle") this.selectedBundlePlan = planId;
+    this.selectedPlan = planId;
     this.couponResult = null;
     this.render();
   },
 
   getActivePlan() {
-    if (this.activeTab === "premium") {
-      return this.plans.premium.find((p) => p.id === this.selectedPlan) || this.plans.premium[1];
-    } else if (this.activeTab === "exams") {
-      return this.plans.exams.find((p) => p.id === this.selectedExamPlan) || this.plans.exams[0];
-    } else {
-      return this.plans.bundle.find((p) => p.id === this.selectedBundlePlan) || this.plans.bundle[0];
-    }
+    return this.plans.find((p) => p.id === this.selectedPlan) || this.plans[1];
   },
 
   async applyCoupon() {
@@ -88,11 +65,10 @@ const ZiddiSubscriptionModal = {
     if (btn) btn.innerText = "...";
 
     try {
-      const context = this.activeTab === "premium" ? "gym_subscription" : this.activeTab === "bundle" ? "bundle_subscription" : "exam_subscription";
       const res = await fetch(`${ZIDDI_API_BASE}/api/v1/coupons/validate?userId=${user.id}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ code, context, original_amount_inr: plan.price }),
+        body: JSON.stringify({ code, context: "gym_subscription", original_amount_inr: plan.price }),
       });
       const json = await res.json();
       if (json && json.data && json.data.valid) {
@@ -138,7 +114,7 @@ const ZiddiSubscriptionModal = {
 
     alert(`🎉 Upgrading to ${plan.label} (₹${finalPrice})!
 
-Ziddi payments are being processed via Razorpay. For beta testing, please use the Ziddi mobile app or contact support.`);
+Ziddi payments are being processed via Razorpay. For the latest checkout flow, please use the Ziddi mobile app or contact support.`);
   },
 
   render() {
@@ -157,37 +133,16 @@ Ziddi payments are being processed via Razorpay. For beta testing, please use th
 
     const plan = this.getActivePlan();
     const finalPrice = this.couponResult && this.couponResult.valid ? this.couponResult.finalAmountInr : plan.price;
-    const accentColor = this.activeTab === "exams" ? "#EA580C" : this.activeTab === "bundle" ? "#F59E0B" : "#9B5CFF";
+    const accentColor = "#9B5CFF";
 
-    const premiumFeatures = [
-      { icon: "🤖", text: "<strong>Unlimited Zidd AI Coach</strong> (Live PR & volume context)", hl: true },
-      { icon: "🩹", text: "<strong>Physical Recovery</strong> — doctor-recommended injury rehab", hl: true },
-      { icon: "📈", text: "Progress charts, volume loads & 1RM PR tracking" },
-      { icon: "🗓️", text: "Personal weekly workout planner & split customizer" },
-      { icon: "🏅", text: "Rank & milestone badges with store discount perks" },
-      { icon: "🧘", text: "Mind Premium — meditation timer & yoga flow logs" },
-      { icon: "📚", text: "Improvement guides with form cues & video tips" },
+    const features = [
+      { icon: "🤖", text: "<strong>Unlimited ZIDD AI Coach</strong> — 6 purpose-built tools &amp; 18+ data tools", hl: true },
+      { icon: "📋", text: "<strong>Coach-Authored Sport Plans</strong> — built around your injuries &amp; intent", hl: true },
+      { icon: "🥗", text: "<strong>Nutritionist-Customised Diet</strong> — tailored from your blood reports + 400+ recipes", hl: true },
+      { icon: "🩹", text: "<strong>Doctor-Guided Rehab &amp; Healing</strong> — injury protocols, mobility &amp; meditation" },
+      { icon: "🤸", text: "AI Form Check, Smart Exercise Swap, Fridge Scan &amp; Voice-to-Log" },
+      { icon: "📈", text: "1RM PR tracking, weekly benchmark retests &amp; store rank perks" },
     ];
-
-    const examFeatures = [
-      { icon: "🤖", text: "<strong>Zidd AI Exam Pacing Coach</strong> & cutoff benchmarks", hl: true },
-      { icon: "🎯", text: "<strong>Interactive 3D Target Exam Hub</strong> & real-time testing" },
-      { icon: "📋", text: "Exam-specific prep plans (SSC GD, NDA, CDS, Police…)" },
-      { icon: "📊", text: "Physical test cutoff analytics & run pacing charts" },
-      { icon: "➕", text: "Add extra exam targets at ₹149 anytime" },
-    ];
-
-    const bundleFeatures = [
-      { icon: "🤖", text: "<strong>Unrestricted Zidd AI</strong> across Gym, Mind & Exams", hl: true },
-      { icon: "👑", text: "<strong>Everything in Gym + Mind Premium</strong> (All charts & tools)" },
-      { icon: "🎯", text: "Exam Target Access with 2 milestones included" },
-      { icon: "🧘", text: "Full Mind meditation timer & yoga logs included" },
-      { icon: "⚡", text: "Single subscription for complete app freedom" },
-    ];
-
-    const currentFeatures = this.activeTab === "exams" ? examFeatures : this.activeTab === "bundle" ? bundleFeatures : premiumFeatures;
-    const currentPlans = this.activeTab === "exams" ? this.plans.exams : this.activeTab === "bundle" ? this.plans.bundle : this.plans.premium;
-    const selectedId = this.activeTab === "exams" ? this.selectedExamPlan : this.activeTab === "bundle" ? this.selectedBundlePlan : this.selectedPlan;
 
     modal.innerHTML = `
       <div style="
@@ -206,35 +161,10 @@ Ziddi payments are being processed via Razorpay. For beta testing, please use th
 
         <!-- Header -->
         <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 4px;">
-          <h2 style="font-size: 22px; font-weight: 900; margin: 0; color: #FFF;">Upgrade Your Training</h2>
+          <h2 style="font-size: 22px; font-weight: 900; margin: 0; color: #FFF;">Ziddi All-Access Pass</h2>
           <span style="background: ${accentColor}25; border: 1px solid ${accentColor}; color: ${accentColor}; font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 6px;">PRO</span>
         </div>
-        <p style="font-size: 13px; color: #94A3B8; margin: 0 0 18px 0;">Full digital coach, injury rehab & structured progress.</p>
-
-        <!-- Tab Selector -->
-        <div style="display: flex; background: #1C1C24; padding: 4px; border-radius: 14px; margin-bottom: 20px; gap: 4px;">
-          <button onclick="ZiddiSubscriptionModal.switchTab('premium')" style="
-            flex: 1; padding: 10px 8px; border: none; border-radius: 10px;
-            background: ${this.activeTab === 'premium' ? '#2A2A36' : 'transparent'};
-            color: ${this.activeTab === 'premium' ? '#FFF' : '#94A3B8'};
-            font-size: 13px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;
-            box-shadow: ${this.activeTab === 'premium' ? '0 2px 8px rgba(0,0,0,0.3)' : 'none'};
-          ">👑 Gym + Mind</button>
-          <button onclick="ZiddiSubscriptionModal.switchTab('exams')" style="
-            flex: 1; padding: 10px 8px; border: none; border-radius: 10px;
-            background: ${this.activeTab === 'exams' ? '#2A2A36' : 'transparent'};
-            color: ${this.activeTab === 'exams' ? '#FFF' : '#94A3B8'};
-            font-size: 13px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;
-            box-shadow: ${this.activeTab === 'exams' ? '0 2px 8px rgba(0,0,0,0.3)' : 'none'};
-          ">🎯 Target Exams</button>
-          <button onclick="ZiddiSubscriptionModal.switchTab('bundle')" style="
-            flex: 1; padding: 10px 8px; border: none; border-radius: 10px;
-            background: ${this.activeTab === 'bundle' ? '#2A2A36' : 'transparent'};
-            color: ${this.activeTab === 'bundle' ? '#FFF' : '#94A3B8'};
-            font-size: 13px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;
-            box-shadow: ${this.activeTab === 'bundle' ? '0 2px 8px rgba(0,0,0,0.3)' : 'none'};
-          ">⚡ Bundle</button>
-        </div>
+        <p style="font-size: 13px; color: #94A3B8; margin: 0 0 18px 0;">One single subscription giving you full access to Health, Healing, Diet &amp; ZIDD AI.</p>
 
         <!-- Zidd AI Spotlight Hero Card -->
         <div style="
@@ -248,29 +178,29 @@ Ziddi payments are being processed via Razorpay. For beta testing, please use th
             </div>
             <div>
               <div style="display: flex; align-items: center; gap: 8px;">
-                <span style="font-size: 16px; font-weight: 900; color: #FFF;">Zidd AI</span>
-                <span style="background: ${accentColor}25; border: 1px solid ${accentColor}; color: ${accentColor}; font-size: 9px; font-weight: 800; padding: 1px 6px; border-radius: 6px; text-transform: uppercase;">24/7 Digital Coach</span>
+                <span style="font-size: 16px; font-weight: 900; color: #FFF;">ZIDD AI</span>
+                <span style="background: ${accentColor}25; border: 1px solid ${accentColor}; color: ${accentColor}; font-size: 9px; font-weight: 800; padding: 1px 6px; border-radius: 6px; text-transform: uppercase;">24/7 Agentic Coach</span>
               </div>
-              <p style="font-size: 11.5px; color: #C4B5FD; margin: 2px 0 0 0;">Powered by live context of your PRs, injuries & exam targets</p>
+              <p style="font-size: 11.5px; color: #C4B5FD; margin: 2px 0 0 0;">Grounded in 18+ live tools: PRs, injuries, splits &amp; nutrition logs</p>
             </div>
           </div>
           <div style="display: flex; flex-direction: column; gap: 6px; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 10px; font-size: 12px; color: #E2E8F0;">
             <div style="display: flex; align-items: center; gap: 8px;">
-              <span>⚡</span> <span><strong style="color: ${accentColor};">Live PR Context:</strong> Instant volume advice & 1RM overload cues</span>
+              <span>⚡</span> <span><strong style="color: ${accentColor};">Sport-Specific &amp; Coach-Reviewed:</strong> Plans built for your sport or event</span>
             </div>
             <div style="display: flex; align-items: center; gap: 8px;">
-              <span>🩺</span> <span><strong style="color: ${accentColor};">Injury-Safe AI:</strong> Checks injury history before recommending movements</span>
+              <span>🩺</span> <span><strong style="color: ${accentColor};">Injury-Safe AI:</strong> Verifies active injuries before suggesting any exercise</span>
             </div>
             <div style="display: flex; align-items: center; gap: 8px;">
-              <span>🎯</span> <span><strong style="color: ${accentColor};">Target Pacing:</strong> Decomposes physical cutoffs into daily actionable milestones</span>
+              <span>🥗</span> <span><strong style="color: ${accentColor};">Real-Time Diet:</strong> Camera meal logs, off-plan adjustments &amp; fridge recipes</span>
             </div>
           </div>
         </div>
 
         <!-- Features List -->
-        <div style="font-size: 11px; font-weight: 800; letter-spacing: 1px; color: #94A3B8; text-transform: uppercase; margin-bottom: 10px;">WHAT'S INCLUDED</div>
+        <div style="font-size: 11px; font-weight: 800; letter-spacing: 1px; color: #94A3B8; text-transform: uppercase; margin-bottom: 10px;">EVERYTHING INCLUDED IN ONE PASS</div>
         <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px;">
-          ${currentFeatures.map(f => `
+          ${features.map(f => `
             <div style="
               display: flex; align-items: center; gap: 10px; padding: 8px 12px;
               background: ${f.hl ? accentColor + '12' : 'rgba(255,255,255,0.02)'};
@@ -287,8 +217,8 @@ Ziddi payments are being processed via Razorpay. For beta testing, please use th
         <!-- Pricing Cards -->
         <div style="font-size: 11px; font-weight: 800; letter-spacing: 1px; color: #94A3B8; text-transform: uppercase; margin-bottom: 10px;">CHOOSE PLAN</div>
         <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px;">
-          ${currentPlans.map(p => {
-            const isSel = selectedId === p.id;
+          ${this.plans.map(p => {
+            const isSel = this.selectedPlan === p.id;
             return `
               <div onclick="ZiddiSubscriptionModal.selectPlan('${p.id}')" style="
                 display: flex; align-items: center; justify-content: space-between; padding: 14px 16px;
@@ -309,7 +239,6 @@ Ziddi payments are being processed via Razorpay. For beta testing, please use th
                       ${p.badge ? `<span style="background: linear-gradient(135deg, #9B5CFF, #7C3AED); color: #FFF; font-size: 9px; font-weight: 900; padding: 2px 6px; border-radius: 6px;">${p.badge}</span>` : ''}
                     </div>
                     ${p.billedNote ? `<div style="font-size: 11.5px; color: ${isSel ? accentColor : '#94A3B8'}; margin-top: 2px;">${p.billedNote}</div>` : ''}
-                    ${p.desc ? `<div style="font-size: 11.5px; color: #94A3B8; margin-top: 2px;">${p.desc}</div>` : ''}
                   </div>
                 </div>
                 <div style="font-size: 15px; font-weight: 900; color: ${isSel ? accentColor : '#FFF'};">${p.display}</div>
@@ -348,7 +277,7 @@ Ziddi payments are being processed via Razorpay. For beta testing, please use th
           border-radius: 16px; padding: 16px; color: #FFF; font-size: 16px; font-weight: 900;
           letter-spacing: 0.3px; cursor: pointer; box-shadow: 0 8px 25px ${accentColor}40;
           transition: all 0.2s; margin-bottom: 10px;
-        ">Unlock Access · ₹${finalPrice.toLocaleString('en-IN')}</button>
+        ">Unlock All Access · ₹${finalPrice.toLocaleString('en-IN')}</button>
 
         <p style="text-align: center; font-size: 11px; color: #64748B; margin: 0;">
           🔒 Secure checkout via Razorpay • Cancel anytime • Instant access

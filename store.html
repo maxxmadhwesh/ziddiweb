@@ -23,9 +23,9 @@
   <link rel="stylesheet" href="/assets/style.css?v=4.8">
 
   <script src="/assets/auth.js?v=4.8"></script>
-  <script src="/assets/store.js?v=4.8"></script>
-  <script src="/assets/subscription-modal.js?v=4.8"></script>
-  <script src="/assets/launch-timer.js?v=4.8"></script>
+  <script src="/assets/store.js?v=5.0"></script>
+  <script src="/assets/subscription-modal.js?v=5.0"></script>
+  <script src="/assets/launch-timer.js?v=5.0"></script>
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 
   <style>
@@ -206,10 +206,10 @@
 <body class="has-top-banner">
 
   <!-- Top Announcement Banner -->
-  <div class="top-announcement-banner" style="background: linear-gradient(90deg, #78350F 0%, #D97706 30%, #EC4899 70%, #701A75 100%);">
+  <div class="top-announcement-banner">
     <div class="banner-content">
-      <span class="banner-badge" style="background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%); color: #000; font-weight: 900; box-shadow: 0 0 12px rgba(245, 158, 11, 0.6);">🪔 DIWALI MEGA SALE</span>
-      <span class="banner-text">Festival Price Cuts Live! <strong style="color: #FDE68A;">Redeem 50 ZC (₹50 OFF) on App</strong> · 25 ZC on Web</span>
+      <span class="banner-badge">🎉 APP IS LIVE</span>
+      <span class="banner-text">Ziddi is now officially live on <strong>App Store</strong> &amp; <strong>Google Play</strong>!</span>
     </div>
     <div class="banner-actions">
       <a href="https://apps.apple.com/in/app/ziddi/id6809047218" target="_blank" rel="noopener noreferrer" class="banner-cta ios-cta">
@@ -256,31 +256,10 @@
       <span>📍 Deliver to: <span style="color: #9CA3AF;">Loading address...</span></span>
     </div>
 
-    <!-- Festive Diwali Coin & App Savings Strip -->
-    <div id="storeCoinStrip" class="store-coin-strip" style="
-      background: linear-gradient(135deg, rgba(236, 72, 153, 0.15) 0%, rgba(245, 158, 11, 0.15) 100%);
-      border: 1.5px solid rgba(245, 158, 11, 0.4); justify-content: space-between; flex-wrap: wrap; gap: 12px;
-      padding: 12px 18px; margin-bottom: 24px;
-    ">
-      <div style="display: flex; align-items: center; gap: 10px;">
-        <span style="font-size: 22px;">🪔</span>
-        <div>
-          <div style="font-weight: 800; color: #FBBF24; font-size: 13.5px; display: flex; align-items: center; gap: 6px;">
-            <span>Diwali Mega Sale Live!</span>
-            <span style="background: rgba(236,72,153,0.2); border: 1px solid #EC4899; color: #F472B6; font-size: 10px; padding: 1px 6px; border-radius: 999px;">FESTIVE OFFER</span>
-          </div>
-          <div style="font-size: 12px; color: #E5E7EB; margin-top: 2px;">
-            Web checkout: Redeem <strong>25 Ziddi Coins (₹25 OFF)</strong>. Want double savings?
-          </div>
-        </div>
-      </div>
-      <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-        <span style="font-size: 11.5px; font-weight: 800; color: #34D399; background: rgba(16, 185, 129, 0.15); border: 1px solid #10B981; padding: 4px 10px; border-radius: 999px;">
-          📱 Redeem 50 ZC (₹50 OFF) in Mobile App!
-        </span>
-        <a href="https://apps.apple.com/in/app/ziddi/id6809047218" target="_blank" rel="noopener noreferrer" style="color: #FFF; background: #2563EB; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 8px; text-decoration: none;">🍏 iOS</a>
-        <a href="https://play.google.com/store/apps/details?id=com.ziddi.app&hl=en" target="_blank" rel="noopener noreferrer" style="color: #FFF; background: #059669; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 8px; text-decoration: none;">🤖 Android</a>
-      </div>
+    <!-- Ziddi Coins Strip -->
+    <div id="storeCoinStrip" class="store-coin-strip">
+      <span>🪙</span>
+      <span><strong>Redeem Ziddi Coins:</strong> Earn coins through training, nutrition, and streaks — redeem up to 25 Ziddi Coins at web checkout for ₹25 flat discount!</span>
     </div>
 
     <!-- Category Tabs -->
@@ -304,34 +283,6 @@
       if (activeBtn) activeBtn.classList.add('active');
       ZiddiStore.renderCatalog(cat);
     }
-
-    // Auto-revert all Diwali sale banners on 16th Nov 23:59:59 PM IST
-    (function checkDiwaliSaleExpiry() {
-      const DIWALI_EXPIRY = new Date('2026-11-16T23:59:59+05:30').getTime();
-      if (Date.now() > DIWALI_EXPIRY) {
-        const banner = document.querySelector('.top-announcement-banner');
-        if (banner) {
-          banner.style.background = '';
-          const badge = banner.querySelector('.banner-badge');
-          if (badge) {
-            badge.innerHTML = '🎉 APP IS LIVE';
-            badge.style.background = '';
-            badge.style.color = '';
-            badge.style.boxShadow = '';
-          }
-          const text = banner.querySelector('.banner-text');
-          if (text) {
-            text.innerHTML = 'Ziddi is now officially live on App Store &amp; Google Play!';
-          }
-        }
-        const coinStrip = document.getElementById('storeCoinStrip');
-        if (coinStrip) {
-          coinStrip.style = '';
-          coinStrip.className = 'store-coin-strip';
-          coinStrip.innerHTML = '<span>🪙</span><span><strong>Redeem Ziddi Coins:</strong> Use up to 25 Ziddi Coins at checkout to get ₹25 flat discount!</span>';
-        }
-      }
-    })();
   </script>
 </body>
 </html>

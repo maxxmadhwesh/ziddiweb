@@ -23,9 +23,9 @@
   <link rel="shortcut icon" href="assets/favicon.png">
   <link rel="stylesheet" href="/assets/style.css?v=4.4">
   <script src="/assets/auth.js?v=4.4"></script>
-  <script src="/assets/store.js?v=4.4"></script>
-  <script src="/assets/subscription-modal.js?v=4.4"></script>
-  <script src="/assets/launch-timer.js?v=4.8"></script>
+  <script src="/assets/store.js?v=5.0"></script>
+  <script src="/assets/subscription-modal.js?v=5.0"></script>
+  <script src="/assets/launch-timer.js?v=5.0"></script>
 </head>
 <body class="has-top-banner">
 
@@ -106,12 +106,12 @@
             <li><strong>Workout Logs & Personal Records (PRs):</strong> Past exercise names, sets, reps, weight lifted, and personal record milestones to provide progressive overload advice.</li>
             <li><strong>Weekly Split & Routine Planner:</strong> Scheduled workout days and exercise sequences to help design balanced training routines.</li>
             <li><strong>Active Injury History:</strong> Injury locations (e.g., knee, shoulder, lower back) and pain scores. This is checked by safety guardrail tools like <code>getUserInjuries</code> to explicitly prevent recommending exercises that could aggravate an active injury.</li>
-            <li><strong>Government Exam Fitness Targets:</strong> Exam benchmarks (SSC GD, UP Police, NDA, CDS) and mock test times to calculate target cutoffs and pacing.</li>
-            <li><strong>Mindfulness & Yoga Logs:</strong> Session frequency and meditation streak metrics to recommend appropriate recovery flows.</li>
+            <li><strong>Sport-Specific Plans &amp; Nutrition Logs:</strong> Chosen sport benchmarks, BMR, food/macro logs, and allergy alerts so ZIDD AI can recalculate meals and workouts in real time.</li>
+            <li><strong>Mindfulness, Mobility &amp; Yoga Logs:</strong> Session frequency and recovery streak metrics to recommend appropriate rehab and recovery flows.</li>
           </ul>
 
-          <h3>2. How Tool Calls & Vector RAG Function</h3>
-          <p>When you ask Zidd AI a question (e.g., <em>"What should I train today?"</em>), the request is processed through a secure 16-tool agentic architecture:</p>
+          <h3>2. How Tool Calls &amp; Vector RAG Function</h3>
+          <p>When you ask ZIDD AI a question (e.g., <em>"What should I train today?"</em>), the request is processed through a secure 18+ tool agentic architecture:</p>
           <ol>
             <li><strong>Intent Recognition:</strong> The backend determines if your question requires specific personal context (e.g., pulling your last leg day log).</li>
             <li><strong>Tool Execution:</strong> Specific data tools (e.g., <code>getUserPRs</code>, <code>getUserInjuries</code>) fetch only the minimal required data parameters from your encrypted database session.</li>
@@ -124,7 +124,7 @@
             <li><strong>No Data Sale:</strong> We do <strong>NOT</strong> sell, rent, or monetize your health, workout, or AI prompt data to third-party ad networks or data brokers under any circumstances.</li>
             <li><strong>Encryption in Transit & at Rest:</strong> All communications between the app, backend servers, and AI processing pipelines use industry-standard HTTPS/TLS encryption.</li>
             <li><strong>No Third-Party Model Training:</strong> Your personal workout logs and chat history are <strong>never used to train public foundation models</strong>.</li>
-            <li><strong>Domain Isolation:</strong> Zidd AI is domain-scoped strictly to human performance, sports science, recovery, and exam fitness. Non-fitness or off-topic queries are politely declined.</li>
+            <li><strong>Domain Isolation:</strong> Zidd AI is domain-scoped strictly to human performance, sports science, injury recovery, and nutrition. Non-fitness or off-topic queries are politely declined.</li>
           </ul>
 
           <h3>4. Proactive Safety & Medical Disclaimer</h3>
