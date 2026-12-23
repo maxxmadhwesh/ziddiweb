@@ -1,0 +1,681 @@
+/* Ziddi Coach Dashboard — Elite Athlete & Recovery Command Center */
+
+.coach-shell {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 112px 24px 80px 24px;
+  min-height: 85vh;
+  box-sizing: border-box;
+}
+
+body.has-top-banner .coach-shell {
+  padding-top: 146px;
+}
+
+@media (max-width: 768px) {
+  .coach-shell {
+    padding: 96px 14px 60px 14px;
+  }
+  body.has-top-banner .coach-shell {
+    padding-top: 126px;
+  }
+}
+
+/* Auth / Access Gate Cards */
+.coach-gate-card {
+  max-width: 540px;
+  margin: 40px auto;
+  background: linear-gradient(180deg, rgba(22, 20, 34, 0.96) 0%, rgba(12, 12, 18, 0.98) 100%);
+  border: 1.5px solid rgba(16, 185, 129, 0.35);
+  border-radius: 28px;
+  padding: 42px 32px;
+  text-align: center;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.8), 0 0 40px rgba(16, 185, 129, 0.12);
+}
+
+.coach-gate-card.restricted {
+  border-color: rgba(245, 158, 11, 0.45);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.8), 0 0 40px rgba(245, 158, 11, 0.1);
+}
+
+.coach-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  color: #34D399;
+  margin-bottom: 16px;
+}
+
+.coach-badge-pill.purple {
+  background: rgba(124, 58, 237, 0.15);
+  border-color: rgba(167, 139, 250, 0.4);
+  color: #C4B5FD;
+}
+
+.coach-badge-pill.amber {
+  background: rgba(245, 158, 11, 0.15);
+  border-color: rgba(245, 158, 11, 0.4);
+  color: #FBBF24;
+}
+
+.coach-badge-pill.red {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #FCA5A5;
+}
+
+/* Shared Buttons */
+.coach-btn-primary {
+  background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+  color: #FFF;
+  border: none;
+  border-radius: 14px;
+  padding: 12px 22px;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.35);
+  transition: all 0.2s ease;
+  font-family: inherit;
+  text-decoration: none;
+}
+
+.coach-btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(16, 185, 129, 0.5);
+}
+
+.coach-btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.coach-btn-purple {
+  background: linear-gradient(135deg, #9B5CFF 0%, #7C3AED 100%);
+  color: #FFF;
+  border: none;
+  border-radius: 14px;
+  padding: 12px 22px;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.35);
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.coach-btn-purple:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(124, 58, 237, 0.5);
+}
+
+.coach-btn-secondary {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #E2E8F0;
+  border-radius: 12px;
+  padding: 10px 16px;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+  font-family: inherit;
+  text-decoration: none;
+}
+
+.coach-btn-secondary:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #FFF;
+}
+
+.coach-btn-danger {
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #FCA5A5;
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.coach-btn-danger:hover {
+  background: rgba(239, 68, 68, 0.22);
+  color: #FFF;
+}
+
+/* Coach Top Bar */
+.coach-top-hero {
+  background: rgba(18, 17, 29, 0.85);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  border-radius: 24px;
+  padding: 26px 28px;
+  margin-bottom: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  backdrop-filter: blur(12px);
+}
+
+.coach-profile-block {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.coach-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #10B981;
+  background: rgba(16, 185, 129, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 900;
+  color: #34D399;
+  flex-shrink: 0;
+}
+
+/* KPI Grid */
+.coach-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.coach-kpi-card {
+  background: rgba(18, 18, 24, 0.82);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 20px;
+  backdrop-filter: blur(10px);
+}
+
+.coach-kpi-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.coach-kpi-value {
+  font-size: 30px;
+  font-weight: 900;
+  color: #FFF;
+  margin-top: 6px;
+}
+
+/* Roster Toolbar */
+.coach-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.coach-search-wrap {
+  flex: 1;
+  min-width: 240px;
+  position: relative;
+}
+
+.coach-search-input,
+.coach-input,
+.coach-select,
+.coach-textarea {
+  width: 100%;
+  background: rgba(12, 12, 18, 0.85);
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 11px 14px;
+  color: #FFF;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s;
+}
+
+.coach-search-input {
+  padding-left: 40px;
+}
+
+.coach-search-input:focus,
+.coach-input:focus,
+.coach-select:focus,
+.coach-textarea:focus {
+  border-color: #A855F7;
+}
+
+.coach-filter-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.coach-filter-pill {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #94A3B8;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.coach-filter-pill.active {
+  background: rgba(124, 58, 237, 0.22);
+  border-color: #A855F7;
+  color: #FFF;
+}
+
+/* Trainee Roster Cards */
+.coach-roster-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 18px;
+}
+
+.trainee-card {
+  background: rgba(18, 17, 29, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 22px;
+  padding: 22px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: relative;
+}
+
+.trainee-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(16, 185, 129, 0.55);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.65), 0 0 24px rgba(16, 185, 129, 0.14);
+}
+
+.trainee-card-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.trainee-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: linear-gradient(135deg, #7C3AED, #EC4899);
+  color: #FFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.trainee-meta-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.coach-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.06);
+  color: #CBD5E1;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.coach-chip.purple { background: rgba(124, 58, 237, 0.15); border-color: rgba(167, 139, 250, 0.3); color: #DDD6FE; }
+.coach-chip.amber  { background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.35); color: #FDE68A; }
+.coach-chip.green  { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.35); color: #A7F3D0; }
+.coach-chip.red    { background: rgba(239, 68, 68, 0.14); border-color: rgba(239, 68, 68, 0.35); color: #FECACA; }
+
+.trainee-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* Workspace Detail View */
+.workspace-header-card {
+  background: linear-gradient(135deg, rgba(22, 20, 34, 0.95) 0%, rgba(12, 16, 24, 0.95) 100%);
+  border: 1px solid rgba(155, 92, 255, 0.28);
+  border-radius: 24px;
+  padding: 24px 26px;
+  margin-bottom: 20px;
+}
+
+.workspace-telemetry-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.telemetry-box {
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+.telemetry-lbl {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.telemetry-val {
+  font-size: 16px;
+  font-weight: 800;
+  color: #FFF;
+  margin-top: 3px;
+}
+
+/* Workspace Tabs */
+.workspace-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  background: rgba(18, 18, 24, 0.85);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 8px;
+  margin-bottom: 22px;
+}
+
+.workspace-tab-btn {
+  flex: 1;
+  min-width: 135px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  padding: 11px 14px;
+  color: #94A3B8;
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.workspace-tab-btn:hover {
+  color: #FFF;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.workspace-tab-btn.active {
+  background: rgba(124, 58, 237, 0.22);
+  border-color: rgba(167, 139, 250, 0.45);
+  color: #FFF;
+  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.2);
+}
+
+/* Editor Cards & Rows */
+.coach-panel {
+  background: rgba(18, 17, 29, 0.88);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.coach-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.coach-field label {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #A78BFA;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+
+.day-tabs-strip {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  align-items: center;
+}
+
+.day-pill-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #CBD5E1;
+  border-radius: 12px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.day-pill-btn.active {
+  background: linear-gradient(135deg, #7C3AED 0%, #6D28D9 100%);
+  border-color: #A78BFA;
+  color: #FFF;
+}
+
+.day-pill-btn.amber.active {
+  background: linear-gradient(135deg, #D97706 0%, #B45309 100%);
+  border-color: #FBBF24;
+}
+
+.editor-item-row {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+/* Logbook Timeline */
+.logbook-day-group {
+  margin-bottom: 24px;
+}
+
+.logbook-day-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 4px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 14px;
+  font-weight: 800;
+  color: #E2E8F0;
+}
+
+.logbook-entry-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.logbook-type-badge {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Modals */
+.coach-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(10px);
+  z-index: 10050;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.coach-modal-backdrop.open {
+  display: flex;
+}
+
+.coach-modal-box {
+  background: #12111D;
+  border: 1.5px solid rgba(155, 92, 255, 0.35);
+  border-radius: 24px;
+  width: 100%;
+  max-width: 680px;
+  max-height: 86vh;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  box-sizing: border-box;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.9);
+  position: relative;
+}
+
+.coach-picker-list {
+  flex: 1;
+  overflow-y: auto;
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.coach-picker-item {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 12px 14px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  transition: all 0.15s;
+}
+
+.coach-picker-item:hover {
+  border-color: #A855F7;
+  background: rgba(124, 58, 237, 0.14);
+}
+
+/* Toast Notification */
+.coach-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 10100;
+  background: #111827;
+  border: 1.5px solid #10B981;
+  color: #ECFDF5;
+  padding: 14px 20px;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+  display: none;
+  max-width: 380px;
+}
+
+.coach-toast.error {
+  border-color: #EF4444;
+  color: #FEE2E2;
+}
+
+.coach-toast.show {
+  display: block;
+}
+
+/* Heatmap Strip */
+.coach-heatmap-strip {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.heatmap-cell {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  color: #94A3B8;
+}
+
+.heatmap-cell.lvl-1 { background: rgba(16, 185, 129, 0.22); border-color: rgba(16, 185, 129, 0.4); color: #A7F3D0; }
+.heatmap-cell.lvl-2 { background: rgba(16, 185, 129, 0.45); border-color: rgba(16, 185, 129, 0.6); color: #FFF; }
+.heatmap-cell.lvl-3 { background: rgba(16, 185, 129, 0.75); border-color: #34D399; color: #FFF; font-weight: 800; }

@@ -306,6 +306,13 @@ const ZiddiAuth = {
         console.warn("Store auth render warning:", e);
       }
     }
+    if (typeof ZiddiCoach !== "undefined" && typeof ZiddiCoach.onAuthChanged === "function") {
+      try {
+        ZiddiCoach.onAuthChanged();
+      } catch (e) {
+        console.warn("Coach auth render warning:", e);
+      }
+    }
     const aiAuth = document.getElementById("aiHeaderAuthContainer");
     if (aiAuth) {
       const user = this.getUser();

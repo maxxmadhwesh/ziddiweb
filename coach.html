@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coach Dashboard — Ziddi | Athlete Plans, Recovery &amp; Logbook</title>
+  <meta name="description" content="Ziddi Web Coach Dashboard for approved coaches to manage enrolled athletes, inspect workout and nutrition logbooks, and edit gym, recovery, and diet plans.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://www.ziddiapp.com/coach">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon.png">
+  <link rel="shortcut icon" href="/assets/favicon.png">
+
+  <!-- Styles & Core Scripts -->
+  <link rel="stylesheet" href="/assets/style.css?v=5.1">
+  <link rel="stylesheet" href="/assets/coach.css?v=5.1">
+  <script src="/assets/auth.js?v=5.1"></script>
+  <script src="/assets/launch-timer.js?v=5.1"></script>
+</head>
+<body class="has-top-banner">
+
+  <!-- Top Announcement Banner -->
+  <div class="top-announcement-banner">
+    <div class="banner-content">
+      <span class="banner-badge">🎉 APP IS LIVE</span>
+      <span class="banner-text">Ziddi is officially live on <strong>App Store</strong> &amp; <strong>Google Play</strong> — Sport-Specific Training, Recovery &amp; Diet!</span>
+    </div>
+    <div class="banner-actions">
+      <a href="https://apps.apple.com/in/app/ziddi/id6809047218" target="_blank" rel="noopener noreferrer" class="banner-cta ios-cta">
+        🍏 App Store
+      </a>
+      <a href="https://play.google.com/store/apps/details?id=com.ziddi.app&hl=en" target="_blank" rel="noopener noreferrer" class="banner-cta android-cta">
+        🤖 Google Play
+      </a>
+    </div>
+  </div>
+
+  <!-- Background Accents -->
+  <div class="gradient-accent glow-top-right"></div>
+  <div class="gradient-accent glow-bottom-left"></div>
+
+  <!-- Header -->
+  <header id="mainHeader">
+    <a href="index.html" class="logo-container">
+      <picture>
+        <source media="(max-width: 900px)" srcset="assets/z_vector_logo.svg">
+        <img src="assets/logo.svg" alt="Ziddi Logo" class="logo-img">
+      </picture>
+    </a>
+    <div class="header-right-actions">
+      <div id="coachHeaderAuthContainer"></div>
+      <a href="coach.html" class="header-founders-btn header-coach-btn active" style="border-color: #10B981; color: #34D399; background: rgba(16, 185, 129, 0.16);">📋 Coach Dashboard</a>
+      <a href="challenges.html" class="header-founders-btn" style="border-color: #A855F7; color: #C084FC;">🏆 Challenges</a>
+      <a href="founders.html" class="header-founders-btn">Meet Founders 🤝</a>
+      <button class="nav-menu-btn" id="menuToggle" aria-label="Toggle Navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Side Navigation Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <div class="side-drawer" id="sideDrawer">
+    <div style="margin-bottom: 20px;">
+      <img src="assets/z_vector_logo.svg" alt="Ziddi Logo" style="height: 60px; width: auto;">
+    </div>
+    <a href="/">Home</a>
+    <a href="/challenges.html" class="drawer-challenge-link">
+      <span>Ziddi Challenges ⚡🏆</span>
+      <span class="badge-live-pulse">LIVE</span>
+    </a>
+    <a href="/ai.html" style="color: var(--primary); font-weight: 700;">Zidd AI Coach 🤖</a>
+    <a href="/coach.html" style="color: #34D399; font-weight: 700;">Coach Dashboard 📋</a>
+    <a href="/store">Ziddi Store 🛍️</a>
+    <a href="/founders">Meet the Founders</a>
+    <a href="/privacy">Privacy Policy</a>
+    <a href="/terms">Terms &amp; Conditions</a>
+    <a href="/data-deletion">Data Deletion</a>
+    <a href="/feedback">Contact Us</a>
+    <a href="https://apps.apple.com/in/app/ziddi/id6809047218" target="_blank" class="drawer-login-btn" style="background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%); margin-bottom: 6px;">🍏 Apple App Store</a>
+    <a href="https://play.google.com/store/apps/details?id=com.ziddi.app&hl=en" target="_blank" class="drawer-login-btn" style="background: linear-gradient(135deg, #10B981 0%, #059669 100%);">🤖 Google Play Store</a>
+  </div>
+
+  <!-- Main Coach Workspace -->
+  <main class="coach-shell">
+    <div id="coachAppMount">
+      <div class="coach-gate-card">
+        <div style="font-size: 36px; margin-bottom: 12px;">⚡</div>
+        <h2 style="font-size: 22px; font-weight: 800; margin-bottom: 8px;">Loading Coach Command Center...</h2>
+        <p style="color: #94A3B8; font-size: 14px;">Verifying coach authorization and enrolled athletes.</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Invite Athlete Modal -->
+  <div id="coachInviteModal" class="coach-modal-backdrop" onclick="if(event.target===this) ZiddiCoach.closeInviteModal()">
+    <div class="coach-modal-box" style="max-width: 460px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+        <h3 style="margin: 0; font-size: 20px; font-weight: 800;">➕ Invite Offline Athlete</h3>
+        <button onclick="ZiddiCoach.closeInviteModal()" class="coach-btn-secondary" style="padding: 6px 10px;">✕</button>
+      </div>
+      <p style="font-size: 13px; color: #94A3B8; margin-bottom: 18px;">
+        Enter the athlete's Ziddi <strong>email address</strong> or <strong>username</strong>. They will receive an invitation in the Ziddi app to link with your roster.
+      </p>
+      <form onsubmit="ZiddiCoach.submitOfflineInvite(event)">
+        <div class="coach-field" style="margin-bottom: 14px;">
+          <label for="inviteIdentifierInput">Athlete Email or Username</label>
+          <input type="text" id="inviteIdentifierInput" class="coach-input" required placeholder="e.g. athlete@example.com or john_doe">
+        </div>
+        <div id="inviteModalError" style="display: none; color: #FCA5A5; background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.35); border-radius: 10px; padding: 10px 12px; font-size: 12.5px; margin-bottom: 14px;"></div>
+        <div style="display: flex; gap: 10px; justify-content: flex-end;">
+          <button type="button" onclick="ZiddiCoach.closeInviteModal()" class="coach-btn-secondary">Cancel</button>
+          <button type="submit" id="inviteSubmitBtn" class="coach-btn-primary">Send Invitation</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Exercise Picker Modal -->
+  <div id="coachExercisePickerModal" class="coach-modal-backdrop" onclick="if(event.target===this) ZiddiCoach.closeExercisePicker()">
+    <div class="coach-modal-box">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px;">
+        <h3 id="exercisePickerTitle" style="margin: 0; font-size: 19px; font-weight: 800;">Select Exercise</h3>
+        <button onclick="ZiddiCoach.closeExercisePicker()" class="coach-btn-secondary" style="padding: 6px 10px;">✕</button>
+      </div>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <input type="text" id="exercisePickerSearch" class="coach-input" style="flex: 1; min-width: 200px;" placeholder="Search by name or muscle (e.g. Bench, Squat, Mobility...)" oninput="ZiddiCoach.filterExercisePicker()">
+        <select id="exercisePickerCategory" class="coach-select" style="width: 170px;" onchange="ZiddiCoach.filterExercisePicker()">
+          <option value="all">All Categories</option>
+          <option value="strength">Strength</option>
+          <option value="cardio">Cardio</option>
+          <option value="yoga">Yoga / Mobility</option>
+          <option value="rehab">Rehab / Recovery</option>
+        </select>
+      </div>
+      <div id="exercisePickerList" class="coach-picker-list"></div>
+    </div>
+  </div>
+
+  <!-- Recipe Picker Modal -->
+  <div id="coachRecipePickerModal" class="coach-modal-backdrop" onclick="if(event.target===this) ZiddiCoach.closeRecipePicker()">
+    <div class="coach-modal-box">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px;">
+        <h3 id="recipePickerTitle" style="margin: 0; font-size: 19px; font-weight: 800;">Select Recipe (400+ Library)</h3>
+        <button onclick="ZiddiCoach.closeRecipePicker()" class="coach-btn-secondary" style="padding: 6px 10px;">✕</button>
+      </div>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <input type="text" id="recipePickerSearch" class="coach-input" style="flex: 1; min-width: 200px;" placeholder="Search dish, ingredient, or cuisine..." oninput="ZiddiCoach.filterRecipePicker()">
+        <select id="recipePickerVeg" class="coach-select" style="width: 150px;" onchange="ZiddiCoach.filterRecipePicker()">
+          <option value="all">All Types</option>
+          <option value="veg">Veg Only</option>
+          <option value="nonveg">Non-Veg</option>
+        </select>
+      </div>
+      <div id="recipePickerList" class="coach-picker-list"></div>
+    </div>
+  </div>
+
+  <!-- Toast Banner -->
+  <div id="coachToast" class="coach-toast"></div>
+
+  <!-- Drawer & Header Scroll Script -->
+  <script>
+    const header = document.getElementById('mainHeader');
+    window.addEventListener('scroll', () => {
+      if (header) {
+        if (window.scrollY > 20) header.classList.add('scrolled');
+        else header.classList.remove('scrolled');
+      }
+    });
+
+    const menuToggle = document.getElementById('menuToggle');
+    const sideDrawer = document.getElementById('sideDrawer');
+    const backdrop = document.getElementById('drawerBackdrop');
+    function toggleMenu() {
+      if (menuToggle) menuToggle.classList.toggle('open');
+      if (sideDrawer) sideDrawer.classList.toggle('open');
+      if (backdrop) backdrop.classList.toggle('open');
+    }
+    if (menuToggle) menuToggle.addEventListener('click', toggleMenu);
+    if (backdrop) backdrop.addEventListener('click', toggleMenu);
+  </script>
+
+  <script src="/assets/coach.js?v=5.1"></script>
+</body>
+</html>
